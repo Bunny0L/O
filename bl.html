@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Happy Birthday Kunjapu! 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&family=Dancing+Script:wght@700&family=Fredoka+One&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --pink: #ff6b9d;
+            --purple: #c44dff;
+            --blue: #4dc8ff;
+            --yellow: #ffd93d;
+            --mint: #6bcb77;
+            --coral: #ff6b6b;
+            --lavender: #d4a8ff;
+            --deep: #1a0533;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: linear-gradient(135deg, #0f0020, #0a1040, #1a0030, #050015);
+            background-size: 400% 400%;
+            animation: bgShift 10s ease infinite;
+            min-height: 100vh;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+        }
+
+        @keyframes bgShift {
+            0%,100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* ===== STARS ===== */
+        .star-field {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: white;
+            animation: twinkle var(--d) ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%,100% { opacity:0; transform:scale(0.3); }
+            50% { opacity:1; transform:scale(1.2); }
+        }
+
+        /* ===== FLOATING ELEMENTS ===== */
+        .floaters {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .floater {
+            position: absolute;
+            bottom: -60px;
+            animation: floatUp var(--d) linear infinite;
+            font-size: var(--s);
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0.9; }
+            100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti-wrap {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+        .cpiece {
+            position: absolute;
+            top: -20px;
+            animation: cfFall var(--d) linear infinite var(--delay);
+            border-radius: var(--br);
+        }
+        @keyframes cfFall {
+            0% { transform: translateY(0) rotateZ(0deg) rotateX(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotateZ(720deg) rotateX(360deg); opacity: 0; }
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        /* ===== SECTION BASE ===== */
+        .glass {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 35px 25px;
+            margin-bottom: 25px;
+            border: 1.5px solid rgba(255,107,157,0.25);
+            box-shadow: 0 8px 40px rgba(196,77,255,0.15), 0 0 80px rgba(255,107,157,0.08);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            padding: 30px 15px 20px;
+            position: relative;
+        }
+        .hero-top-emojis {
+            font-size: clamp(1.4rem, 5vw, 2rem);
+            margin-bottom: 12px;
+            animation: bounceRow 2s ease-in-out infinite alternate;
+        }
+        @keyframes bounceRow {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+        .name-title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(3rem, 12vw, 6.5rem);
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ff6b9d, #ffd93d, #c44dff, #4dc8ff, #ff6b9d);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradShift 3s ease infinite, nameWobble 4s ease-in-out infinite;
+            display: block;
+            margin: 5px 0;
+        }
+        @keyframes gradShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes nameWobble {
+            0%,100% { transform: rotate(-1.5deg) scale(1); }
+            50% { transform: rotate(1.5deg) scale(1.03); }
+        }
+
+        .hbd-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1.5rem, 6vw, 3rem);
+            color: var(--yellow);
+            animation: pulse 2s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+        @keyframes pulse {
+            0%,100% { transform: scale(1); text-shadow: 0 0 20px rgba(255,217,61,0.5); }
+            50% { transform: scale(1.05); text-shadow: 0 0 40px rgba(255,217,61,0.9); }
+        }
+
+        .ldr-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(255,107,157,0.2), rgba(196,77,255,0.2));
+            border: 1.5px solid rgba(255,107,157,0.5);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-size: clamp(0.8rem, 3vw, 1rem);
+            color: var(--lavender);
+            font-weight: 700;
+            margin: 12px auto;
+            animation: badgePulse 3s ease-in-out infinite;
+        }
+        @keyframes badgePulse {
+            0%,100% { box-shadow: 0 0 15px rgba(255,107,157,0.3); }
+            50% { box-shadow: 0 0 35px rgba(255,107,157,0.7); }
+        }
+
+        /* ===== BUBU & DUDU SVG CARTOON ===== */
+        .characters-section {
+            text-align: center;
+            margin: 20px 0;
+            padding: 25px 15px;
+        }
+        .chars-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: var(--pink);
+            margin-bottom: 20px;
+        }
+        .characters-wrapper {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: clamp(15px, 5vw, 60px);
+            flex-wrap: nowrap;
+            position: relative;
+        }
+
+        /* SVG Bubu (Bear) */
+        .bubu-wrap, .dudu-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .char-name {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+            color: var(--yellow);
+            font-weight: 700;
+        }
+
+        /* Bubu SVG Animation */
+        .bubu-svg {
+            width: clamp(90px, 22vw, 140px);
+            animation: bubuFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 8px 20px rgba(255,107,157,0.5));
+        }
+        @keyframes bubuFloat {
+            0%,100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+
+        /* Dudu SVG Animation */
+        .dudu-svg {
+            width: clamp(80px, 20vw, 125px);
+            animation: duduFloat 3s ease-in-out infinite;
+            animation-delay: 0.8s;
+            filter: drop-shadow(0 8px 20px rgba(77,200,255,0.5));
+        }
+        @keyframes duduFloat {
+            0%,100% { transform: translateY(0) rotate(3deg); }
+            50% { transform: translateY(-18px) rotate(-3deg); }
+        }
+
+        /* Heart between them */
+        .middle-heart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding-bottom: 15px;
+        }
+        .beating-heart {
+            font-size: clamp(2rem, 7vw, 3.5rem);
+            animation: heartbeat 1.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px rgba(255,107,157,0.9));
+        }
+        @keyframes heartbeat {
+            0%,100% { transform: scale(1); }
+            14% { transform: scale(1.35); }
+            28% { transform: scale(1.05); }
+            42% { transform: scale(1.35); }
+            70% { transform: scale(1); }
+        }
+        .ldr-dots {
+            display: flex;
+            gap: 4px;
+        }
+        .ldr-dot {
+            width: clamp(6px,2vw,10px);
+            height: clamp(6px,2vw,10px);
+            border-radius: 50%;
+            background: var(--pink);
+            animation: dotAnim 1.5s ease-in-out infinite;
+        }
+        .ldr-dot:nth-child(2) { animation-delay: 0.2s; background: var(--purple); }
+        .ldr-dot:nth-child(3) { animation-delay: 0.4s; background: var(--blue); }
+        @keyframes dotAnim {
+            0%,100% { transform: scale(0.5); opacity: 0.3; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        /* ===== SCENE: Phone Call ===== */
+        .phone-scene {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(20px, 5vw, 50px);
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        .phone-char {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .phone-bubble {
+            background: rgba(255,255,255,0.1);
+            border: 1.5px solid rgba(255,107,157,0.4);
+            border-radius: 15px;
+            padding: 8px 14px;
+            font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+            color: white;
+            position: relative;
+            max-width: 140px;
+            text-align: center;
+        }
+        .phone-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 8px solid transparent;
+            border-top-color: rgba(255,107,157,0.4);
+        }
+        .phone-svg {
+            width: clamp(70px, 18vw, 110px);
+        }
+
+        /* ===== HUG SCENE ===== */
+        .hug-scene-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .hug-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: var(--yellow);
+        }
+        .hug-chars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .hug-bear-svg {
+            width: clamp(70px, 18vw, 110px);
+        }
+        .hug-bear-svg.right {
+            transform: scaleX(-1);
+        }
+        .hug-hearts {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            padding-bottom: 10px;
+            margin: 0 -10px;
+        }
+        .hug-heart {
+            font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+            animation: hugHeartPop 1.5s ease-in-out infinite;
+        }
+        .hug-heart:nth-child(2) { animation-delay: 0.3s; font-size: clamp(1rem, 3vw, 1.5rem); }
+        .hug-heart:nth-child(3) { animation-delay: 0.6s; }
+        @keyframes hugHeartPop {
+            0%,100% { transform: scale(0.8) translateY(0); opacity: 0.7; }
+            50% { transform: scale(1.3) translateY(-5px); opacity: 1; }
+        }
+
+        /* ===== KISS SCENE ===== */
+        .kiss-scene-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .kiss-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: var(--pink);
+        }
+        .kiss-chars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .kiss-svg {
+            width: clamp(70px, 18vw, 110px);
+        }
+        .kiss-emoji-float {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            animation: kissFloat 1.2s ease-in-out infinite;
+            padding-bottom: 15px;
+            margin: 0 5px;
+        }
+        @keyframes kissFloat {
+            0%,100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-12px) scale(1.2); }
+        }
+
+        /* ===== LOVE LETTER ===== */
+        .love-letter {
+            position: relative;
+            overflow: hidden;
+        }
+        .love-letter::before {
+            content: '💌';
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.04;
+            top: -15px;
+            right: -15px;
+            pointer-events: none;
+        }
+        .letter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.8rem, 6vw, 2.8rem);
+            color: var(--pink);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .letter-body p {
+            color: rgba(255,255,255,0.88);
+            font-size: clamp(0.95rem, 3vw, 1.1rem);
+            line-height: 2;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+        .highlight { color: var(--yellow); font-weight: 800; }
+        .pink-text { color: var(--pink); }
+        .lavender-text { color: var(--lavender); font-style: italic; }
+
+        /* ===== DISTANCE VISUAL ===== */
+        .distance-wrap { text-align: center; }
+        .distance-title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(1.3rem, 5vw, 2rem);
+            color: var(--blue);
+            margin-bottom: 20px;
+        }
+        .distance-track {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: nowrap;
+            margin: 20px 0;
+        }
+        .track-person {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            animation: personBob 3s ease-in-out infinite;
+        }
+        .track-person.p2 { animation-delay: 1.5s; }
+        @keyframes personBob {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        .track-line {
+            flex: 1;
+            max-width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+            border-radius: 4px;
+            position: relative;
+            min-width: 60px;
+        }
+        .track-plane {
+            position: absolute;
+            top: 50%;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            transform: translateY(-50%);
+            animation: planeMove 4s ease-in-out infinite;
+        }
+        @keyframes planeMove {
+            0% { left: 0; }
+            50% { left: 100%; }
+            100% { left: 0; }
+        }
+        .distance-text {
+            color: rgba(255,255,255,0.85);
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            line-height: 1.9;
+            margin-top: 15px;
+        }
+
+        /* ===== WISHES GRID ===== */
+        .wishes-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 5vw, 2.3rem);
+            color: var(--lavender);
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+        .wish-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 18px 12px;
+            text-align: center;
+            transition: transform 0.3s, background 0.3s;
+            cursor: pointer;
+        }
+        .wish-card:hover, .wish-card:active {
+            transform: translateY(-6px) scale(1.03);
+            background: rgba(255,107,157,0.12);
+        }
+        .wish-emoji { font-size: clamp(2rem, 6vw, 2.8rem); display: block; margin-bottom: 8px; }
+        .wish-card p {
+            color: rgba(255,255,255,0.8);
+            font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+            line-height: 1.5;
+        }
+
+        /* ===== COUNTDOWN ===== */
+        .count-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            color: var(--yellow);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .count-row {
+            display: flex;
+            justify-content: center;
+            gap: clamp(8px, 3vw, 18px);
+            flex-wrap: wrap;
+        }
+        .count-box {
+            background: rgba(255,255,255,0.08);
+            border: 1.5px solid rgba(255,217,61,0.3);
+            border-radius: 18px;
+            padding: clamp(12px,3vw,20px) clamp(14px,4vw,28px);
+            min-width: clamp(65px,16vw,90px);
+            text-align: center;
+        }
+        .count-num {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1.8rem, 6vw, 3rem);
+            color: var(--yellow);
+            display: block;
+            animation: numPulse 1s ease-in-out infinite;
+        }
+        @keyframes numPulse {
+            0%,100% { text-shadow: 0 0 10px rgba(255,217,61,0.5); }
+            50% { text-shadow: 0 0 30px rgba(255,217,61,1); }
+        }
+        .count-lbl {
+            font-size: clamp(0.6rem, 2vw, 0.8rem);
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 4px;
+        }
+
+        /* ===== TYPEWRITER ===== */
+        .typewriter-wrap {
+            text-align: center;
+            margin: 15px 0 5px;
+            min-height: 32px;
+        }
+        .typewriter-text {
+            font-family: 'Nunito', sans-serif;
+            font-size: clamp(0.85rem, 3vw, 1.05rem);
+            color: var(--lavender);
+            font-weight: 600;
+            border-right: 2px solid var(--pink);
+            padding-right: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            max-width: 100%;
+        }
+
+        /* ===== CAKE ===== */
+        .cake-wrap {
+            text-align: center;
+        }
+        .cake-emoji-big {
+            font-size: clamp(5rem, 15vw, 9rem);
+            display: block;
+            animation: cakeRock 2s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 25px rgba(255,107,157,0.8));
+            cursor: pointer;
+        }
+        @keyframes cakeRock {
+            from { transform: scale(1) rotate(-5deg); }
+            to { transform: scale(1.1) rotate(5deg); }
+        }
+        .cake-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            color: var(--pink);
+            margin-top: 10px;
+        }
+        .candles-row {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            margin: 8px 0;
+            animation: candleFlicker 1s ease-in-out infinite alternate;
+        }
+        @keyframes candleFlicker {
+            from { filter: brightness(1); }
+            to { filter: brightness(1.5) drop-shadow(0 0 8px orange); }
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 30px 15px 50px;
+        }
+        .footer-heart {
+            font-size: clamp(3rem, 10vw, 5rem);
+            display: block;
+            margin: 0 auto 15px;
+            animation: heartbeat 1s ease-in-out infinite;
+        }
+        .footer-main {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(1.3rem, 5vw, 2rem);
+            background: linear-gradient(135deg, var(--pink), var(--yellow), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradShift 2s ease infinite;
+        }
+        .footer-quote {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1rem, 3.5vw, 1.4rem);
+            color: var(--lavender);
+            margin-top: 12px;
+            opacity: 0.85;
+        }
+        .footer-emojis {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            margin: 15px 0;
+            letter-spacing: 5px;
+        }
+
+        /* ===== POPUP ===== */
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            z-index: 9000;
+            backdrop-filter: blur(5px);
+        }
+        .overlay.on { display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .popup {
+            background: linear-gradient(135deg, #1a0030, #0a1040, #1a0030);
+            border: 2px solid var(--pink);
+            border-radius: 30px;
+            padding: clamp(25px, 5vw, 45px) clamp(20px, 5vw, 40px);
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+            position: relative;
+        }
+        @keyframes popIn {
+            from { transform: scale(0) rotate(-10deg); opacity: 0; }
+            to { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .popup-emoji { font-size: clamp(3rem, 10vw, 5rem); margin-bottom: 12px; display: block; }
+        .popup-title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            margin-bottom: 15px;
+        }
+        .popup-body {
+            color: rgba(255,255,255,0.88);
+            font-size: clamp(0.9rem, 3vw, 1.05rem);
+            line-height: 1.9;
+        }
+        .close-btn {
+            margin-top: 20px;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            font-family: 'Fredoka One', cursive;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            letter-spacing: 1px;
+        }
+        .close-btn:hover { transform: scale(1.08); box-shadow: 0 5px 20px rgba(255,107,157,0.6); }
+
+        /* ===== CLICK EFFECT ===== */
+        .click-fx {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: clickFloat 1.2s ease-out forwards;
+            font-size: clamp(1.5rem, 5vw, 2rem);
+        }
+        @keyframes clickFloat {
+            0% { transform: translate(-50%,-50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(-50%,-160%) scale(1.5); opacity: 0; }
+        }
+
+        /* ===== MUSIC BTN ===== */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 15px;
+            z-index: 500;
+            width: clamp(48px, 12vw, 60px);
+            height: clamp(48px, 12vw, 60px);
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            border: none;
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            cursor: pointer;
+            animation: musicBtnPulse 2s ease-in-out infinite;
+            box-shadow: 0 4px 20px rgba(255,107,157,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @keyframes musicBtnPulse {
+            0%,100% { box-shadow: 0 4px 20px rgba(255,107,157,0.5); }
+            50% { box-shadow: 0 4px 40px rgba(196,77,255,0.8); }
+        }
+
+        /* ===== BALLOONS FIXED ===== */
+        .balloons-fixed {
+            position: fixed;
+            left: 5px;
+            bottom: 0;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .bal {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            animation: balFloat var(--d) ease-in-out infinite alternate;
+        }
+        @keyframes balFloat {
+            from { transform: translateY(0) rotate(-8deg); }
+            to { transform: translateY(-25px) rotate(8deg); }
+        }
+
+        /* ===== FIREWORKS ===== */
+        .fw-particle {
+            position: fixed;
+            border-radius: 50%;
+            width: 6px;
+            height: 6px;
+            pointer-events: none;
+            z-index: 4;
+            animation: fwExplode 1s ease-out forwards;
+        }
+        @keyframes fwExplode {
+            0% { transform: translate(0,0) scale(1.5); opacity: 1; }
+            100% { transform: translate(var(--tx),var(--ty)) scale(0); opacity: 0; }
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .balloons-fixed { display: none; }
+            .characters-wrapper { gap: 10px; }
+            .phone-scene { gap: 15px; }
+        }
+        @media (max-width: 360px) {
+            .glass { padding: 25px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background Layers -->
+<div class="star-field" id="starField"></div>
+<div class="floaters" id="floaters"></div>
+<div class="confetti-wrap" id="confetti"></div>
+
+<!-- Fixed Elements -->
+<div class="balloons-fixed">
+    <div class="bal" style="--d:2.8s">🎈</div>
+    <div class="bal" style="--d:3.5s;animation-delay:.4s">🎈</div>
+    <div class="bal" style="--d:3.1s;animation-delay:.8s">🎀</div>
+</div>
+
+<button class="music-btn" onclick="toggleMusic()" aria-label="Toggle Music">🎵</button>
+
+<!-- Popup -->
+<div class="overlay" id="overlay" onclick="closePopup()">
+    <div class="popup" id="popup" onclick="event.stopPropagation()">
+        <div id="popupInner"></div>
+        <button class="close-btn" onclick="closePopup()">Close 💕</button>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--                       MAIN CONTENT                          -->
+<!-- ============================================================ -->
+<div class="container">
+
+    <!-- ===== HERO ===== -->
+    <div class="hero glass">
+        <div class="hero-top-emojis">🎉 🎊 🌟 🎊 🎉</div>
+        <div class="ldr-badge">🌍 Long Distance Love 💕 🌏</div>
+        <span class="name-title">Kunjapu!</span>
+        <div class="hbd-title">✨ Happy Birthday ✨</div>
+        <div style="font-size:clamp(1.5rem,5vw,2.2rem); margin:12px 0; animation:bounceRow 1.5s ease-in-out infinite alternate;">
+            🎂 🌹 💖 🦋 🎁 ⭐ 🌸
+        </div>
+        <div class="typewriter-wrap">
+            <span class="typewriter-text" id="twText">You are my favorite notification 💌</span>
+        </div>
+    </div>
+
+    <!-- ===== BUBU & DUDU MAIN SCENE ===== -->
+    <div class="glass characters-section reveal">
+        <div class="chars-title">🐻 Bubu & Dudu wish you Happy Birthday! 🐼</div>
+        <div class="characters-wrapper">
+
+            <!-- BUBU (Pink Bear - You/Girlfriend) -->
+            <div class="bubu-wrap">
+                <svg class="bubu-svg" viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Body -->
+                    <ellipse cx="80" cy="140" rx="48" ry="50" fill="#FFB3C6"/>
+                    <!-- Tummy -->
+                    <ellipse cx="80" cy="148" rx="28" ry="30" fill="#FFD6E0"/>
+                    <!-- Head -->
+                    <circle cx="80" cy="78" r="45" fill="#FFB3C6"/>
+                    <!-- Ears -->
+                    <circle cx="42" cy="42" r="18" fill="#FFB3C6"/>
+                    <circle cx="42" cy="42" r="11" fill="#FF8FAB"/>
+                    <circle cx="118" cy="42" r="18" fill="#FFB3C6"/>
+                    <circle cx="118" cy="42" r="11" fill="#FF8FAB"/>
+                    <!-- Eyes -->
+                    <circle cx="65" cy="72" r="8" fill="#2D1B00"/>
+                    <circle cx="95" cy="72" r="8" fill="#2D1B00"/>
+                    <circle cx="67" cy="70" r="2.5" fill="white"/>
+                    <circle cx="97" cy="70" r="2.5" fill="white"/>
+                    <!-- Blush -->
+                    <ellipse cx="54" cy="85" rx="10" ry="6" fill="#FF6B9D" opacity="0.6"/>
+                    <ellipse cx="106" cy="85" rx="10" ry="6" fill="#FF6B9D" opacity="0.6"/>
+                    <!-- Nose -->
+                    <ellipse cx="80" cy="84" rx="7" ry="5" fill="#2D1B00"/>
+                    <!-- Smile -->
+                    <path d="M68 94 Q80 106 92 94" stroke="#2D1B00" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    <!-- Arms -->
+                    <ellipse cx="36" cy="148" rx="16" ry="22" fill="#FFB3C6" transform="rotate(-20 36 148)"/>
+                    <ellipse cx="124" cy="148" rx="16" ry="22" fill="#FFB3C6" transform="rotate(20 124 148)"/>
+                    <!-- Legs -->
+                    <ellipse cx="62" cy="185" rx="16" ry="12" fill="#FFB3C6"/>
+                    <ellipse cx="98" cy="185" rx="16" ry="12" fill="#FFB3C6"/>
+                    <!-- Birthday hat -->
+                    <polygon points="80,10 55,55 105,55" fill="#FF6B9D"/>
+                    <polygon points="80,10 55,55 105,55" fill="url(#hatGrad)"/>
+                    <defs>
+                        <linearGradient id="hatGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FF6B9D"/>
+                            <stop offset="100%" stop-color="#C44DFF"/>
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="80" cy="55" rx="26" ry="6" fill="#FFD93D"/>
+                    <circle cx="80" cy="12" r="5" fill="#FFD93D"/>
+                    <!-- Stars on hat -->
+                    <text x="72" y="42" font-size="10" fill="white" opacity="0.9">★</text>
+                    <!-- Heart on tummy -->
+                    <text x="70" y="152" font-size="18" fill="#FF6B9D">💕</text>
+                </svg>
+                <div class="char-name">🌸 Dudu (You!)</div>
+            </div>
+
+            <!-- Middle Heart & LDR -->
+            <div class="middle-heart">
+                <div class="ldr-dots">
+                    <div class="ldr-dot"></div>
+                    <div class="ldr-dot"></div>
+                    <div class="ldr-dot"></div>
+                </div>
+                <span class="beating-heart">💖</span>
+                <div style="font-size:clamp(0.65rem,2vw,0.8rem);color:rgba(255,255,255,0.6);text-align:center;max-width:80px;">
+                    Miles apart, hearts together
+                </div>
+                <div class="ldr-dots" style="margin-top:5px;">
+                    <div class="ldr-dot"></div>
+                    <div class="ldr-dot"></div>
+                    <div class="ldr-dot"></div>
+                </div>
+            </div>
+
+            <!-- DUDU (Blue Bear - Boyfriend) -->
+            <div class="dudu-wrap">
+                <svg class="dudu-svg" viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Body -->
+                    <ellipse cx="80" cy="140" rx="48" ry="50" fill="#89CFF0"/>
+                    <!-- Tummy -->
+                    <ellipse cx="80" cy="148" rx="28" ry="30" fill="#D0EEFF"/>
+                    <!-- Head -->
+                    <circle cx="80" cy="78" r="45" fill="#89CFF0"/>
+                    <!-- Ears -->
+                    <circle cx="42" cy="42" r="18" fill="#89CFF0"/>
+                    <circle cx="42" cy="42" r="11" fill="#5BB8F5"/>
+                    <circle cx="118" cy="42" r="18" fill="#89CFF0"/>
+                    <circle cx="118" cy="42" r="11" fill="#5BB8F5"/>
+                    <!-- Eyes - happy/love eyes -->
+                    <path d="M57 67 Q65 58 73 67" stroke="#2D1B00" stroke-width="3" fill="#2D1B00"/>
+                    <path d="M87 67 Q95 58 103 67" stroke="#2D1B00" stroke-width="3" fill="#2D1B00"/>
+                    <!-- Blush -->
+                    <ellipse cx="54" cy="85" rx="10" ry="6" fill="#5BB8F5" opacity="0.7"/>
+                    <ellipse cx="106" cy="85" rx="10" ry="6" fill="#5BB8F5" opacity="0.7"/>
+                    <!-- Nose -->
+                    <ellipse cx="80" cy="84" rx="7" ry="5" fill="#2D1B00"/>
+                    <!-- Big Smile -->
+                    <path d="M63 93 Q80 112 97 93" stroke="#2D1B00" stroke-width="2.5" stroke-linecap="round" fill="white"/>
+                    <!-- Arms raised -->
+                    <ellipse cx="34" cy="138" rx="14" ry="22" fill="#89CFF0" transform="rotate(-35 34 138)"/>
+                    <ellipse cx="126" cy="138" rx="14" ry="22" fill="#89CFF0" transform="rotate(35 126 138)"/>
+                    <!-- Legs -->
+                    <ellipse cx="62" cy="185" rx="16" ry="12" fill="#89CFF0"/>
+                    <ellipse cx="98" cy="185" rx="16" ry="12" fill="#89CFF0"/>
+                    <!-- Scarf (LDR token) -->
+                    <path d="M45 112 Q80 118 115 112" stroke="#FF6B9D" stroke-width="8" stroke-linecap="round" fill="none"/>
+                    <path d="M45 112 Q80 125 115 112" stroke="#C44DFF" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.5"/>
+                    <!-- Phone in hand -->
+                    <rect x="114" y="128" width="20" height="28" rx="4" fill="#2D1B00"/>
+                    <rect x="116" y="131" width="16" height="20" rx="2" fill="#4DC8FF"/>
+                    <text x="119" y="144" font-size="8" fill="#FF6B9D">💕</text>
+                    <!-- Heart on tummy -->
+                    <text x="70" y="152" font-size="18" fill="#4DC8FF">💙</text>
+                </svg>
+                <div class="char-name">💙 Bubu (Him!)</div>
+            </div>
+
+        </div>
+        <p style="text-align:center;color:rgba(255,255,255,0.75);font-size:clamp(0.85rem,3vw,1rem);margin-top:18px;line-height:1.7;">
+            Even miles away, Bubu is doing a happy dance for you, Kunjapu! 🎉<br>
+            <span style="color:var(--pink);">Your birthday is HIS favorite day too! 🥰</span>
+        </p>
+    </div>
+
+    <!-- ===== CAKE COUNTDOWN ===== -->
+    <div class="glass cake-wrap reveal">
+        <span class="cake-emoji-big" onclick="cakeClick(event)">🎂</span>
+        <div class="candles-row">🕯️ 🕯️ 🕯️ 🕯️ 🕯️ 🕯️</div>
+        <div class="cake-text">Make a Wish, My Birthday Queen! 👑</div>
+        <p style="color:rgba(255,255,255,0.65);font-size:clamp(0.8rem,2.5vw,0.9rem);margin:8px 0 18px;text-align:center;">
+            Every second since your birthday started...
+        </p>
+        <div class="count-row">
+            <div class="count-box">
+                <span class="count-num" id="cHours">00</span>
+                <div class="count-lbl">Hours</div>
+            </div>
+            <div class="count-box">
+                <span class="count-num" id="cMinutes">00</span>
+                <div class="count-lbl">Minutes</div>
+            </div>
+            <div class="count-box">
+                <span class="count-num" id="cSeconds">00</span>
+                <div class="count-lbl">Seconds</div>
+            </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.5);font-size:clamp(0.7rem,2vw,0.8rem);text-align:center;margin-top:12px;">
+            ...of being celebrated and loved! 💖
+        </p>
+    </div>
+
+    <!-- ===== PHONE CALL SCENE ===== -->
+    <div class="glass reveal">
+        <div class="chars-title" style="text-align:center; font-family:'Fredoka One',cursive; font-size:clamp(1.1rem,4vw,1.6rem); color:var(--blue); margin-bottom:18px;">
+            📱 When Bubu Calls at Midnight... 🌙
+        </div>
+        <div class="phone-scene">
+            <!-- Bubu side -->
+            <div class="phone-char">
+                <div class="phone-bubble" style="border-color:rgba(77,200,255,0.5);">
+                    "Happy Birthday Kunjapu!! 🎉🎂 I'm SO proud of you!"
+                </div>
+                <svg class="phone-svg" viewBox="0 0 120 150" fill="none">
+                    <circle cx="60" cy="58" r="35" fill="#89CFF0"/>
+                    <circle cx="42" cy="32" r="14" fill="#89CFF0"/>
+                    <circle cx="42" cy="32" r="8" fill="#5BB8F5"/>
+                    <circle cx="78" cy="32" r="14" fill="#89CFF0"/>
+                    <circle cx="78" cy="32" r="8" fill="#5BB8F5"/>
+                    <path d="M47 52 Q55 44 63 52" stroke="#2D1B00" stroke-width="2.5" fill="#2D1B00"/>
+                    <path d="M63 52 Q71 44 79 52" stroke="#2D1B00" stroke-width="2.5" fill="#2D1B00"/>
+                    <ellipse cx="44" cy="65" rx="8" ry="5" fill="#5BB8F5" opacity="0.7"/>
+                    <ellipse cx="76" cy="65" rx="8" ry="5" fill="#5BB8F5" opacity="0.7"/>
+                    <ellipse cx="60" cy="65" rx="5" ry="4" fill="#2D1B00"/>
+                    <path d="M50 74 Q60 86 70 74" stroke="#2D1B00" stroke-width="2" fill="white" stroke-linecap="round"/>
+                    <ellipse cx="60" cy="110" rx="36" ry="38" fill="#89CFF0"/>
+                    <ellipse cx="60" cy="116" rx="21" ry="24" fill="#D0EEFF"/>
+                    <!-- Phone -->
+                    <rect x="72" y="90" width="22" height="32" rx="4" fill="#1a1a2e" stroke="#4DC8FF" stroke-width="1.5"/>
+                    <rect x="74" y="93" width="18" height="22" rx="2" fill="#4DC8FF" opacity="0.8"/>
+                    <circle cx="83" cy="118" r="3" fill="#4DC8FF"/>
+                    <text x="76" y="106" font-size="9" fill="white">📱</text>
+                </svg>
+                <div class="char-name" style="color:var(--blue);">💙 Bubu</div>
+            </div>
+
+            <!-- Signal waves -->
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 5px;">
+                <div style="font-size:clamp(1rem,3vw,1.5rem);animation:dotAnim 1s ease-in-out infinite;">📶</div>
+                <div style="font-size:clamp(0.7rem,2vw,0.9rem);color:var(--lavender);text-align:center;max-width:60px;">Love Signal</div>
+                <div style="font-size:clamp(1rem,3vw,1.5rem);animation:dotAnim 1s ease-in-out infinite 0.3s;">💕</div>
+            </div>
+
+            <!-- Dudu side -->
+            <div class="phone-char">
+                <div class="phone-bubble" style="border-color:rgba(255,107,157,0.5);">
+                    "Omg you remembered!! 😭💖 I miss you so much!"
+                </div>
+                <svg class="phone-svg" viewBox="0 0 120 150" fill="none">
+                    <circle cx="60" cy="58" r="35" fill="#FFB3C6"/>
+                    <circle cx="42" cy="32" r="14" fill="#FFB3C6"/>
+                    <circle cx="42" cy="32" r="8" fill="#FF8FAB"/>
+                    <circle cx="78" cy="32" r="14" fill="#FFB3C6"/>
+                    <circle cx="78" cy="32" r="8" fill="#FF8FAB"/>
+                    <circle cx="52" cy="54" r="6" fill="#2D1B00"/>
+                    <circle cx="68" cy="54" r="6" fill="#2D1B00"/>
+                    <circle cx="53.5" cy="52.5" r="2" fill="white"/>
+                    <circle cx="69.5" cy="52.5" r="2" fill="white"/>
+                    <!-- Happy tears -->
+                    <ellipse cx="44" cy="65" rx="8" ry="5" fill="#FF6B9D" opacity="0.6"/>
+                    <ellipse cx="76" cy="65" rx="8" ry="5" fill="#FF6B9D" opacity="0.6"/>
+                    <path d="M48 63 Q50 68 48 72" stroke="#4DC8FF" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <ellipse cx="60" cy="65" rx="5" ry="4" fill="#2D1B00"/>
+                    <path d="M50 74 Q60 86 70 74" stroke="#2D1B00" stroke-width="2" fill="white" stroke-linecap="round"/>
+                    <ellipse cx="60" cy="110" rx="36" ry="38" fill="#FFB3C6"/>
+                    <ellipse cx="60" cy="116" rx="21" ry="24" fill="#FFD6E0"/>
+                    <!-- Party hat -->
+                    <polygon points="60,8 40,42 80,42" fill="#FF6B9D"/>
+                    <ellipse cx="60" cy="42" rx="20" ry="5" fill="#FFD93D"/>
+                    <circle cx="60" cy="10" r="4" fill="#FFD93D"/>
+                    <!-- Phone -->
+                    <rect x="26" y="90" width="22" height="32" rx="4" fill="#1a1a2e" stroke="#FF6B9D" stroke-width="1.5"/>
+                    <rect x="28" y="93" width="18" height="22" rx="2" fill="#FF6B9D" opacity="0.8"/>
+                    <circle cx="37" cy="118" r="3" fill="#FF6B9D"/>
+                    <text x="29" y="106" font-size="9" fill="white">💌</text>
+                </svg>
+                <div class="char-name" style="color:var(--pink);">🌸 Dudu</div>
+            </div>
+        </div>
+        <p style="text-align:center;color:rgba(255,255,255,0.7);font-size:clamp(0.8rem,2.5vw,0.95rem);margin-top:12px;">
+            No matter the timezone — Bubu ALWAYS remembers! 💙⏰
+        </p>
+    </div>
+
+    <!-- ===== LOVE LETTER ===== -->
+    <div class="glass love-letter reveal">
+        <div class="letter-title">💌 A Letter Across The Miles 💌</div>
+        <div class="letter-body">
+            <p>🌸 My dearest, most beautiful <span class="highlight">Kunjapu</span>... 🌸</p>
+            <p>
+                Today, the universe paused to celebrate the day
+                the most <span class="pink-text">wonderful, magical, and irreplaceable</span>
+                person was born. That's <span class="highlight">YOU</span>, baby. ✨
+            </p>
+            <p>
+                I know I can't be there to hold your hand right now...
+                but know that every heartbeat of mine today
+                says <span class="lavender-text">"Happy Birthday, my Kunjapu"</span> 💓
+            </p>
+            <p>
+                The miles between us? They're just a <span class="highlight">temporary detail</span>
+                in a love story that's going to last forever. 🌍✈️🌏
+            </p>
+            <p>
+                So today — eat the cake, dance like no one's watching, 
+                smile that beautiful smile that makes my heart skip — 
+                because you deserve <span class="pink-text">ALL of it</span> and so much more! 🎂🎉
+            </p>
+            <p style="font-family:'Dancing Script',cursive;font-size:clamp(1.3rem,4vw,1.8rem);color:var(--pink);">
+                Forever yours, across every mile, <br>with every heartbeat 💖
+            </p>
+        </div>
+    </div>
+
+    <!-- ===== HUG SECTION ===== -->
+    <div class="glass reveal">
+        <div class="hug-scene-wrap">
+            <div class="hug-title">🤗 Virtual Hug — Right Now! 🤗</div>
+            <div class="hug-chars" onclick="showHugPopup()" style="cursor:pointer;">
+                <!-- Left bear (Bubu) -->
+                <svg class="hug-bear-svg" viewBox="0 0 120 160" fill="none">
+                    <ellipse cx="60" cy="110" rx="38" ry="42" fill="#89CFF0"/>
+                    <ellipse cx="60" cy="118" rx="22" ry="25" fill="#D0EEFF"/>
+                    <circle cx="60" cy="58" r="34" fill="#89CFF0"/>
+                    <circle cx="34" cy="30" r="14" fill="#89CFF0"/>
+                    <circle cx="34" cy="30" r="8" fill="#5BB8F5"/>
+                    <circle cx="86" cy="30" r="14" fill="#89CFF0"/>
+                    <circle cx="86" cy="30" r="8" fill="#5BB8F5"/>
+                    <path d="M44 51 Q52 43 60 51" stroke="#2D1B00" stroke-width="2.5" fill="#2D1B00"/>
+                    <path d="M60 51 Q68 43 76 51" stroke="#2D1B00" stroke-width="2.5" fill="#2D1B00"/>
+                    <ellipse cx="60" cy="64" rx="5" ry="4" fill="#2D1B00"/>
+                    <path d="M50 72 Q60 84 70 72" stroke="#2D1B00" stroke-width="2" fill="white" stroke-linecap="round"/>
+                    <ellipse cx="46" cy="63" rx="8" ry="5" fill="#5BB8F5" opacity="0.6"/>
+                    <ellipse cx="74" cy="63" rx="8" ry="5" fill="#5BB8F5" opacity="0.6"/>
+                    <!-- Arm reaching right -->
+                    <ellipse cx="96" cy="108" rx="14" ry="10" fill="#89CFF0" transform="rotate(-60 96 108)"/>
+                    <!-- Other arm -->
+                    <ellipse cx="24" cy="120" rx="12" ry="18" fill="#89CFF0" transform="rotate(15 24 120)"/>
+                </svg>
+
+                <!-- Hearts in middle -->
+                <div class="hug-hearts">
+                    <div class="hug-heart">💕</div>
+                    <div class="hug-heart">💖</div>
+                    <div class="hug-heart">💕</div>
+                </div>
+
+                <!-- Right bear (Dudu) -->
+                <svg class="hug-bear-svg right" viewBox="0 0 120 160" fill="none">
+                    <ellipse cx="60" cy="110" rx="38" ry="42" fill="#FFB3C6"/>
+                    <ellipse cx="60" cy="118" rx="22" ry="25" fill="#FFD6E0"/>
+                    <circle cx="60" cy="58" r="34" fill="#FFB3C6"/>
+                    <circle cx="34" cy="30" r="14" fill="#FFB3C6"/>
+                    <circle cx="34" cy="30" r="8" fill="#FF8FAB"/>
+                    <circle cx="86" cy="30" r="14" fill="#FFB3C6"/>
+                    <circle cx="86" cy="30" r="8" fill="#FF8FAB"/>
+                    <circle cx="48" cy="53" r="6" fill="#2D1B00"/>
+                    <circle cx="72" cy="53" r="6" fill="#2D1B00"/>
+                    <circle cx="49.5" cy="51.5" r="2" fill="white"/>
+                    <circle cx="73.5" cy="51.5" r="2" fill="white"/>
+                    <ellipse cx="60" cy="64" rx="5" ry="4" fill="#2D1B00"/>
+                    <path d="M50 72 Q60 84 70 72" stroke="#2D1B00" stroke-width="2" fill="white" stroke-linecap="round"/>
+                    <ellipse cx="46" cy="63" rx="8" ry="5" fill="#FF6B9D" opacity="0.6"/>
+                    <ellipse cx="74" cy="63" rx="8" ry="5" fill="#FF6B9D" opacity="0.6"/>
+                    <!-- Arm reaching left -->
+                    <ellipse cx="24" cy="108" rx="14" ry="10" fill="#FFB3C6" transform="rotate(60 24 108)"/>
+                    <!-- Other arm -->
+                    <ellipse cx="96" cy="120" rx="12" ry="18" fill="#FFB3C6" transform="rotate(-15 96 120)"/>
+                    <!-- Hat -->
+                    <polygon points="60,5 40,38 80,38" fill="#FF6B9D"/>
+                    <ellipse cx="60" cy="38" rx="20" ry="4" fill="#FFD93D"/>
+                    <circle cx="60" cy="7" r="4" fill="#FFD93D"/>
+                </svg>
+            </div>
+            <p style="color:rgba(255,255,255,0.75);text-align:center;font-size:clamp(0.85rem,3vw,1rem);margin-top:12px;">
+                Tap/Click them to receive your birthday hug! 🤗💛
+            </p>
+        </div>
+    </div>
+
+    <!-- ===== KISS SECTION ===== -->
+    <div class="glass reveal">
+        <div class="kiss-scene-wrap">
+            <div class="kiss-title">😘 A Kiss Sent Across The Miles! 💋</div>
+            <div class="kiss-chars" onclick="showKissPopup()" style="cursor:pointer;">
+                <!-- Bubu sending kiss -->
+                <svg class="kiss-svg" viewBox="0 0 120 160" fill="none">
+                    <ellipse cx="60" cy="112" rx="38" ry="40" fill="#89CFF0"/>
+                    <ellipse cx="60" cy="118" rx="22" ry="24" fill="#D0EEFF"/>
+                    <circle cx="60" cy="58" r="34" fill="#89CFF0"/>
+                    <circle cx="34" cy="30" r="13" fill="#89CFF0"/>
+                    <circle cx="34" cy="30" r="8" fill="#5BB8F5"/>
+                    <circle cx="86" cy="30" r="13" fill="#89CFF0"/>
+                    <circle cx="86" cy="30" r="8" fill="#5BB8F5"/>
+                    <!-- Winking eye -->
+                    <path d="M44 52 Q52 46 60 52" stroke="#2D1B00" stroke-width="3" stroke-linecap="round" fill="none"/>
+                    <!-- Open eye -->
+                    <circle cx="72" cy="52" r="7" fill="#2D1B00"/>
+                    <circle cx="73.5" cy="50.5" r="2" fill="white"/>
+                    <ellipse cx="46" cy="63" rx="8" ry="5" fill="#5BB8F5" opacity="0.7"/>
+                    <ellipse cx="74" cy="63" rx="8" ry="5" fill="#5BB8F5" opacity="0.7"/>
+                    <ellipse cx="60" cy="65" rx="5" ry="4" fill="#2D1B00"/>
+                    <!-- Kiss lips -->
+                    <ellipse cx="60" cy="74" rx="9" ry="5" fill="#FF6B9D"/>
+                    <path d="M52 74 Q60 68 68 74" fill="#FF4081"/>
+                    <!-- Arm sending kiss -->
+                    <ellipse cx="92" cy="100" rx="12" ry="18" fill="#89CFF0" transform="rotate(-45 92 100)"/>
+                    <circle cx="100" cy="88" r="8" fill="#89CFF0"/>
+                    <!-- Other arm -->
+                    <ellipse cx="28" cy="120" rx="12" ry="18" fill="#89CFF0" transform="rotate(15 28 120)"/>
+                </svg>
+
+                <!-- Flying kisses -->
+                <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 8px 30px;">
+                    <span class="kiss-emoji-float">💋</span>
+                    <span class="kiss-emoji-float" style="animation-delay:0.4s;font-size:clamp(1rem,3vw,1.5rem);">💌</span>
+                    <span class="kiss-emoji-float" style="animation-delay:0.8s;">💋</span>
+                </div>
+
+                <!-- Dudu receiving kiss -->
+                <svg class="kiss-svg" viewBox="0 0 120 160" fill="none" style="transform:scaleX(-1)">
+                    <ellipse cx="60" cy="112" rx="38" ry="40" fill="#FFB3C6"/>
+                    <ellipse cx="60" cy="118" rx="22" ry="24" fill="#FFD6E0"/>
+                    <circle cx="60" cy="58" r="34" fill="#FFB3C6"/>
+                    <circle cx="34" cy="30" r="13" fill="#FFB3C6"/>
+                    <circle cx="34" cy="30" r="8" fill="#FF8FAB"/>
+                    <circle cx="86" cy="30" r="13" fill="#FFB3C6"/>
+                    <circle cx="86" cy="30" r="8" fill="#FF8FAB"/>
+                    <!-- Both eyes sparkle/surprised -->
+                    <circle cx="48" cy="52" r="7" fill="#2D1B00"/>
+                    <circle cx="49.5" cy="50.5" r="2.5" fill="white"/>
+                    <circle cx="72" cy="52" r="7" fill="#2D1B00"/>
+                    <circle cx="73.5" cy="50.5" r="2.5" fill="white"/>
+                    <!-- Sparkles (happy) -->
+                    <text x="28" y="48" font-size="12" fill="#FFD93D">✦</text>
+                    <text x="82" y="45" font-size="10" fill="#FFD93D">✦</text>
+                    <ellipse cx="46" cy="63" rx="8" ry="5" fill="#FF6B9D" opacity="0.7"/>
+                    <ellipse cx="74" cy="63" rx="8" ry="5" fill="#FF6B9D" opacity="0.7"/>
+                    <ellipse cx="60" cy="65" rx="5" ry="4" fill="#2D1B00"/>
+                    <!-- Big happy smile -->
+                    <path d="M48 74 Q60 90 72 74" stroke="#2D1B00" stroke-width="2.5" fill="white" stroke-linecap="round"/>
+                    <!-- Party hat -->
+                    <polygon points="60,5 40,38 80,38" fill="#FF6B9D"/>
+                    <ellipse cx="60" cy="38" rx="20" ry="4" fill="#FFD93D"/>
+                    <circle cx="60" cy="7" r="4" fill="#FFD93D"/>
+                    <!-- Arms up happy -->
+                    <ellipse cx="28" cy="98" rx="12" ry="18" fill="#FFB3C6" transform="rotate(40 28 98)"/>
+                    <ellipse cx="92" cy="98" rx="12" ry="18" fill="#FFB3C6" transform="rotate(-40 92 98)"/>
+                </svg>
+            </div>
+            <p style="color:rgba(255,255,255,0.75);text-align:center;font-size:clamp(0.85rem,3vw,1rem);margin-top:12px;">
+                Tap/Click to receive Bubu's birthday kiss! 😘💋
+            </p>
+        </div>
+    </div>
+
+    <!-- ===== DISTANCE SECTION ===== -->
+    <div class="glass distance-wrap reveal">
+        <div class="distance-title">🌍 Two Hearts, Zero Distance 🌏</div>
+        <div class="distance-track">
+            <span class="track-person">🧑‍💻</span>
+            <div class="track-line">
+                <span class="track-plane">✈️</span>
+            </div>
+            <span class="track-person p2">👩</span>
+        </div>
+        <p class="distance-text">
+            <span style="color:var(--blue);">Somewhere, a boy is staring at the same moon as you... 🌙</span><br>
+            <span style="color:var(--pink);">...wishing he could hand you your birthday cake himself. 🎂</span><br><br>
+            But the heart doesn't need <strong style="color:var(--yellow);">WiFi</strong> — <br>
+            it reaches you in every <span style="color:var(--lavender);">dream, every thought, every moment.</span><br><br>
+            This distance is just a <strong style="color:var(--mint);">chapter</strong>, not the whole story. 📖💕
+        </p>
+    </div>
+
+    <!-- ===== BIRTHDAY WISHES ===== -->
+    <div class="glass reveal">
+        <div class="wishes-title">🌟 Birthday Wishes Just For You 🌟</div>
+        <div class="wishes-grid">
+            <div class="wish-card" onclick="sparkWish(event,'🌹')">
+                <span class="wish-emoji">🌹</span>
+                <p>May your life bloom like the most beautiful rose forever</p>
+            </div>
+            <div class="wish-card" onclick="sparkWish(event,'⭐')">
+                <span class="wish-emoji">⭐</span>
+                <p>May every star shine extra bright on your birthday night</p>
+            </div>
+            <div class="wish-card" onclick="sparkWish(event,'🦋')">
+                <span class="wish-emoji">🦋</span>
+                <p>May your dreams take flight like butterflies — free & colorful</p>
+            </div>
+            <div class="wish-card" onclick="sparkWish(event,'🍰')">
+                <span class="wish-emoji">🍰</span>
+                <p>May life always be as sweet as your smile, Kunjapu</p>
+            </div>
+            <div class="wish-card" onclick="sparkWish(event,'🌈')">
+                <span class="wish-emoji">🌈</span>
+                <p>May every single day of this new year be your best one yet</p>
+            </div>
+            <div class="wish-card" onclick="sparkWish(event,'💎')">
+                <span class="wish-emoji">💎</span>
+                <p>May you always know how precious and irreplaceable you truly are</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        <span class="footer-heart">💖</span>
+        <div class="footer-main">Happy Birthday, My Kunjapu! 🎂</div>
+        <div class="footer-emojis">🎉 🌹 💋 🤗 ✨ 🎁 🦋 👑</div>
+        <div class="footer-quote">"Distance means so little when someone means so much."</div>
+        <div style="margin-top:15px;font-size:clamp(1rem,3.5vw,1.5rem);animation:pulse 2s infinite;">
+            🌍 ✈️ 💕 ✈️ 🌏
+        </div>
+        <p style="color:rgba(255,255,255,0.35);font-size:clamp(0.65rem,2vw,0.8rem);margin-top:20px;">
+            Made with 💖 across every mile, just for you
+        </p>
+    </div>
+
+</div>
+
+<!-- Audio -->
+<audio id="bgAudio" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ============================================================
+//                        INIT
+// ============================================================
+window.addEventListener('load', () => {
+    buildStars();
+    buildFloaters();
+    buildConfetti();
+    startTypewriter();
+    startCountdown();
+    startScrollReveal();
+    startFireworks();
+    setTimeout(welcomePopup, 1200);
+});
+
+// ============================================================
+//                        STARS
+// ============================================================
+function buildStars() {
+    const sf = document.getElementById('starField');
+    for (let i = 0; i < 180; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        const size = Math.random() * 3 + 1;
+        s.style.cssText = `
+            width:${size}px; height:${size}px;
+            left:${Math.random()*100}%;
+            top:${Math.random()*100}%;
+            --d:${Math.random()*3+1}s;
+            animation-delay:${Math.random()*3}s;
+        `;
+        sf.appendChild(s);
+    }
+}
+
+// ============================================================
+//                       FLOATERS
+// ============================================================
+function buildFloaters() {
+    const wrap = document.getElementById('floaters');
+    const icons = ['💖','💕','🌸','✨','💫','⭐','🎉','💝','🦋','🌹','💗','🎊','💓'];
+    icons.forEach((icon, i) => {
+        const el = document.createElement('div');
+        el.className = 'floater';
+        el.textContent = icon;
+        const dur = Math.random() * 8 + 7;
+        el.style.cssText = `
+            left:${Math.random()*95}%;
+            --d:${dur}s;
+            --s:${Math.random()*1.5+0.8}rem;
+            animation-delay:${i * 0.8}s;
+        `;
+        wrap.appendChild(el);
+    });
+}
+
+// ============================================================
+//                       CONFETTI
+// ============================================================
+function buildConfetti() {
+    const wrap = document.getElementById('confetti');
+    const colors = ['#ff6b9d','#ffd93d','#c44dff','#4dc8ff','#6bcb77','#ff6b6b','#fff','#ffb3c6'];
+    for (let i = 0; i < 55; i++) {
+        const p = document.createElement('div');
+        p.className = 'cpiece';
+        const size = Math.random() * 9 + 4;
+        const isCircle = Math.random() > 0.5;
+        p.style.cssText = `
+            left:${Math.random()*100}%;
+            width:${size}px; height:${isCircle ? size : size*0.6}px;
+            background:${colors[Math.floor(Math.random()*colors.length)]};
+            --d:${Math.random()*6+5}s;
+            --delay:${Math.random()*6}s;
+            --br:${isCircle ? '50%' : '2px'};
+        `;
+        wrap.appendChild(p);
+    }
+}
+
+// ============================================================
+//                      TYPEWRITER
+// ============================================================
+const twMessages = [
+    "You are my favorite notification 💌",
+    "Kunjapu = my whole heart across the miles 💖",
+    "Every day I'm grateful you exist 🌸",
+    "Your smile is worth every mile 😊✨",
+    "Happy Birthday to my favorite person 🎂",
+    "Even far away, you're always close to me 💕",
+    "You make the distance worth it, always 🌍💙",
+    "Today is YOUR day — shine bright! 🌟👑",
+];
+let twIdx = 0, twCharIdx = 0, twDeleting = false, twPause = 0;
+const twEl = document.getElementById('twText');
+
+function startTypewriter() {
+    function tick() {
+        if (twPause > 0) { twPause--; setTimeout(tick, 80); return; }
+        const msg = twMessages[twIdx];
+        if (!twDeleting) {
+            twEl.textContent = msg.slice(0, ++twCharIdx);
+            if (twCharIdx === msg.length) { twPause = 28; twDeleting = true; }
+        } else {
+            twEl.textContent = msg.slice(0, --twCharIdx);
+            if (twCharIdx === 0) { twDeleting = false; twIdx = (twIdx+1) % twMessages.length; twPause = 8; }
+        }
+        setTimeout(tick, twDeleting ? 45 : 75);
+    }
+    tick();
+}
+
+// ============================================================
+//                      COUNTDOWN
+// ============================================================
+function startCountdown() {
+    function update() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+        const diff = Math.floor((now - start) / 1000);
+        const h = Math.floor(diff / 3600);
+        const m = Math.floor((diff % 3600) / 60);
+        const s = diff % 60;
+        document.getElementById('cHours').textContent = String(h).padStart(2,'0');
+        document.getElementById('cMinutes').textContent = String(m).padStart(2,'0');
+        document.getElementById('cSeconds').textContent = String(s).padStart(2,'0');
+    }
+    update();
+    setInterval(update, 1000);
+}
+
+// ============================================================
+//                   SCROLL REVEAL
+// ============================================================
+function startScrollReveal() {
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+// ============================================================
+//                     FIREWORKS
+// ============================================================
+function fireAt(x, y) {
+    const colors = ['#ff6b9d','#ffd93d','#c44dff','#4dc8ff','#6bcb77','#fff'];
+    for (let i = 0; i < 14; i++) {
+        const p = document.createElement('div');
+        p.className = 'fw-particle';
+        const angle = (i / 14) * Math.PI * 2;
+        const dist = Math.random() * 70 + 30;
+        p.style.cssText = `
+            left:${x}px; top:${y}px;
+            background:${colors[Math.floor(Math.random()*colors.length)]};
+            --tx:${Math.cos(angle)*dist}px;
+            --ty:${Math.sin(angle)*dist}px;
+            width:${Math.random()*5+3}px; height:${Math.random()*5+3}px;
+        `;
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1000);
+    }
+}
+
+function startFireworks() {
+    setInterval(() => {
+        fireAt(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.5);
+    }, 2200);
+    for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+            fireAt(Math.random() * window.innerWidth, Math.random() * 300 + 50);
+        }, i * 350);
+    }
+}
+
+// ============================================================
+//                     CLICK EFFECT
+// ============================================================
+const clickFxIcons = ['💖','✨','🌸','💫','⭐','🎉','💕','🦋','🌹','💋','🤗','🎊'];
+document.addEventListener('click', (e) => {
+    if (e.target.closest('.close-btn') || e.target.closest('.music-btn')) return;
+    const el = document.createElement('div');
+    el.className = 'click-fx';
+    el.textContent = clickFxIcons[Math.floor(Math.random() * clickFxIcons.length)];
+    el.style.cssText = `left:${e.clientX}px; top:${e.clientY}px;`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1200);
+});
+
+// ============================================================
+//                     CAKE CLICK
+// ============================================================
+function cakeClick(e) {
+    e.stopPropagation();
+    for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+            const icons = ['🎂','🕯️','🎉','✨','💖','🌟','🎊','🍰'];
+            const el = document.createElement('div');
+            el.className = 'click-fx';
+            el.textContent = icons[i % icons.length];
+            const rect = e.target.getBoundingClientRect();
+            el.style.cssText = `
+                left:${rect.left + rect.width/2 + (Math.random()-0.5)*100}px;
+                top:${rect.top + rect.height/2 + (Math.random()-0.5)*60}px;
+                font-size:${Math.random()*1.5+1}rem;
+            `;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1200);
+        }, i * 80);
+    }
+}
+
+// ============================================================
+//                     WISH SPARK
+// ============================================================
+function sparkWish(e, emoji) {
+    e.stopPropagation();
+    const rect = e.currentTarget.getBoundingClientRect();
+    for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+            const el = document.createElement('div');
+            el.className = 'click-fx';
+            el.textContent = emoji;
+            el.style.cssText = `
+                left:${rect.left + Math.random()*rect.width}px;
+                top:${rect.top + Math.random()*rect.height}px;
+                font-size:${Math.random()*1+0.8}rem;
+            `;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1200);
+        }, i * 100);
+    }
+}
+
+// ============================================================
+//                       POPUPS
+// ============================================================
+function showPopup(html) {
+    document.getElementById('popupInner').innerHTML = html;
+    document.getElementById('overlay').classList.add('on');
+}
+function closePopup() {
+    document.getElementById('overlay').classList.remove('on');
+}
+
+function welcomePopup() {
+    showPopup(`
+        <span class="popup-emoji" style="animation:heartbeat 1s ease-in-out infinite;">🎂🎉🎂</span>
+        <div class="popup-title" style="background:linear-gradient(135deg,#ff6b9d,#ffd93d);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+            Hey Kunjapu! 👋
+        </div>
+        <div class="popup-body">
+            This entire little world was built<br>
+            <strong style="color:var(--pink);">just for you</strong>, with all my love,<br>
+            from somewhere far away... 💕<br><br>
+            <span style="color:var(--yellow);font-family:'Dancing Script',cursive;font-size:1.3rem;">
+                Welcome to your magical birthday! 🌟
+            </span><br><br>
+            <span style="font-size:1.8rem;">🎂 🧸 💖 🧸 🎂</span>
+        </div>
+    `);
+}
+
+function showHugPopup() {
+    showPopup(`
+        <span class="popup-emoji" style="animation:hugAnim 1s ease-in-out infinite;">🤗</span>
+        <div class="popup-title" style="color:var(--yellow);">Bubu's Birthday Hug!</div>
+        <div class="popup-body">
+            Close your eyes, Kunjapu... 🌸<br><br>
+            Feel arms wrapping around you, warm & tight,<br>
+            a heartbeat whispering...<br>
+            <em style="color:var(--pink);">"Happy Birthday. I love you. I'm so proud of you."</em><br><br>
+            This hug travels across <strong style="color:var(--blue);">every single mile</strong><br>
+            to reach you right now. 💛<br><br>
+            <strong style="color:var(--yellow);">Feel it, Kunjapu — it's real! 🤗💖</strong><br><br>
+            <span style="font-size:1.8rem;">💛 🤗 💛 🤗 💛</span>
+        </div>
+    `);
+}
+
+function showKissPopup() {
+    showPopup(`
+        <span class="popup-emoji" style="animation:kissAnim 1s ease-in-out infinite;">😘</span>
+        <div class="popup-title" style="color:var(--pink);">A Thousand Birthday Kisses!</div>
+        <div class="popup-body">
+            Tilt your cheek, birthday girl... 🌸<br><br>
+            <em style="color:var(--yellow);">One kiss for how beautiful you are... 💋</em><br>
+            <em style="color:var(--lavender);">One for how kind your heart is... 💋</em><br>
+            <em style="color:var(--blue);">One for every mile between us... 💋</em><br>
+            <em style="color:var(--pink);">And a million more just because I love you! 💋</em><br><br>
+            Every single one flying through the air,<br>over mountains, oceans, skies —<br>
+            landing right on <strong style="color:var(--pink);">your beautiful face!</strong><br><br>
+            <strong style="color:var(--yellow);">Muaaah! 😘 I love you, Kunjapu!</strong><br><br>
+            <span style="font-size:1.8rem;">💋 😘 💋 😘 💋</span>
+        </div>
+    `);
+}
+
+// ============================================================
+//                       MUSIC
+// ============================================================
+let musicOn = false;
+function toggleMusic() {
+    const a = document.getElementById('bgAudio');
+    const btn = document.querySelector('.music-btn');
+    if (musicOn) {
+        a.pause(); btn.textContent = '🎵'; musicOn = false;
+    } else {
+        a.play().catch(()=>{});
+        btn.textContent = '🎶'; musicOn = true;
+    }
+}
+
+// ============================================================
+//                     TOUCH SUPPORT
+// ============================================================
+document.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) {
+        const t = e.touches[0];
+        if (t.target.closest('.close-btn') || t.target.closest('.music-btn')) return;
+        const el = document.createElement('div');
+        el.className = 'click-fx';
+        el.textContent = clickFxIcons[Math.floor(Math.random() * clickFxIcons.length)];
+        el.style.cssText = `left:${t.clientX}px; top:${t.clientY}px;`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+    }
+}, { passive: true });
+</script>
+
+</body>
+</html>
